@@ -702,7 +702,7 @@ export function ApnaFormulaPage({ content }: ApnaFormulaPageProps) {
         {/* 2. Hero Section */}
         <section
           id="hero"
-          className="hero-section scroll-mt-20 md:scroll-mt-24 relative bg-hero-dark text-on-hero-dark overflow-hidden min-h-[calc(100svh-4rem)] lg:min-h-[calc(100svh-4.5rem)] flex items-end"
+          className="hero-section scroll-mt-20 md:scroll-mt-24 relative bg-hero-dark text-on-hero-dark overflow-hidden min-h-svh flex items-end"
         >
           <div className="hero-bg-parallax absolute -inset-y-12 inset-x-0 pointer-events-none">
             <div className="hero-bg-scale-init relative w-full h-full">
@@ -752,7 +752,7 @@ export function ApnaFormulaPage({ content }: ApnaFormulaPageProps) {
           </div>
 
           {/* Circular batch badge */}
-          <div className="hero-sub-init absolute top-6 right-5 md:top-12 md:right-10 lg:right-16 z-20 h-20 w-20 md:h-28 md:w-28 rounded-full border border-outline-gold/70 bg-hero-dark/85 backdrop-blur-sm flex items-center justify-center text-center p-2 md:p-4 shadow-2xl">
+          <div className="hero-sub-init absolute top-[84px] right-5 md:top-[108px] md:right-10 lg:right-16 z-20 h-20 w-20 md:h-28 md:w-28 rounded-full border border-outline-gold/70 bg-hero-dark/85 backdrop-blur-sm flex items-center justify-center text-center p-2 md:p-4 shadow-2xl">
             <span
               aria-hidden="true"
               className="hero-badge-spin pointer-events-none absolute inset-1.5 rounded-full border border-dashed border-gold/45"
@@ -762,7 +762,7 @@ export function ApnaFormulaPage({ content }: ApnaFormulaPageProps) {
             </span>
           </div>
 
-          <div className="relative z-10 max-w-7xl w-full mx-auto px-5 md:px-10 lg:px-16 pt-28 pb-24 md:py-24 flex flex-col gap-6 md:gap-7">
+          <div className="relative z-10 max-w-7xl w-full mx-auto px-5 md:px-10 lg:px-16 pt-36 pb-24 md:pt-40 md:pb-24 flex flex-col gap-6 md:gap-7">
             <div className="hero-sub-init flex items-center gap-3">
               <span className="font-label text-[11px] font-semibold tracking-[2.2px] uppercase text-gold">
                 {content.hero.eyebrowLeft}

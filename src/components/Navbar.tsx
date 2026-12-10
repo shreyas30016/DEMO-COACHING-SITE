@@ -43,17 +43,13 @@ export function Navbar({ brand, navLinks }: NavbarProps) {
   }, [menuOpen]);
 
   return (
-    <header className="navbar-init sticky top-0 z-40 h-16 md:h-[72px] pt-[env(safe-area-inset-top,0px)]">
-      {/* Background surface shrinks visually past 80px using transform/color only (0 CLS) */}
-      <div
-        aria-hidden="true"
-        className={`pointer-events-none absolute inset-x-0 top-0 h-full origin-top transition-[transform,background-color,border-color] duration-300 ease-[cubic-bezier(0.23,1,0.32,1)] border-b ${
-          scrolled
-            ? "bg-deep-maroon/92 backdrop-blur-lg border-outline-gold/30 md:scale-y-[0.9] shadow-lg"
-            : "bg-hero-dark/95 backdrop-blur-md border-outline-gold/15 scale-y-100"
-        }`}
-      />
-
+    <header
+      className={`navbar-init fixed top-0 inset-x-0 z-40 pt-[env(safe-area-inset-top,0px)] border-b transition-[height,background-color,border-color,box-shadow] duration-300 ease-[cubic-bezier(0.23,1,0.32,1)] ${
+        scrolled
+          ? "h-14 md:h-[62px] bg-deep-maroon/92 backdrop-blur-lg border-outline-gold/30 shadow-lg"
+          : "h-16 md:h-[72px] bg-hero-dark/95 backdrop-blur-md border-outline-gold/15"
+      }`}
+    >
       <a
         href="#main-content"
         className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-4 focus:z-50 focus:rounded-full focus:bg-gold focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-on-gold focus:outline-none focus:ring-2 focus:ring-warm-cream"
@@ -61,11 +57,7 @@ export function Navbar({ brand, navLinks }: NavbarProps) {
         Skip to main content
       </a>
 
-      <div
-        className={`relative z-10 max-w-7xl mx-auto px-5 md:px-8 lg:px-16 h-full flex items-center justify-between gap-4 lg:gap-8 transition-transform duration-300 ease-out ${
-          scrolled ? "md:-translate-y-[3px]" : "translate-y-0"
-        }`}
-      >
+      <div className="max-w-7xl mx-auto px-5 md:px-8 lg:px-16 h-full flex items-center justify-between gap-4 lg:gap-8">
         <a
           href="#hero"
           className="flex items-center gap-2.5 lg:gap-3 shrink-0 min-h-[48px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-outline-gold rounded-full pr-2"
@@ -76,7 +68,9 @@ export function Navbar({ brand, navLinks }: NavbarProps) {
             width={40}
             height={40}
             priority
-            className="h-9 w-9 lg:h-10 lg:w-10 rounded-full object-cover shrink-0"
+            className={`rounded-full object-cover shrink-0 transition-transform duration-300 ease-[cubic-bezier(0.23,1,0.32,1)] ${
+              scrolled ? "h-8 w-8 lg:h-9 lg:w-9" : "h-9 w-9 lg:h-10 lg:w-10"
+            }`}
           />
           <span className="font-headline text-xl lg:text-[22px] font-medium text-on-hero-dark tracking-tight">
             {brand.name}
@@ -101,7 +95,7 @@ export function Navbar({ brand, navLinks }: NavbarProps) {
         <div className="hidden md:flex items-center shrink-0">
           <a
             href="#contact"
-            className="btn-gold inline-flex items-center justify-center rounded-full bg-gold text-on-gold px-5 lg:px-6 min-h-[44px] font-label text-sm font-medium tracking-[0.2px] shadow-sm transition-[transform,opacity] duration-150 ease-out active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-outline-gold focus-visible:ring-offset-2 focus-visible:ring-offset-hero-dark whitespace-nowrap"
+            className="btn-gold inline-flex items-center justify-center rounded-full bg-gold text-on-gold px-5 lg:px-6 min-h-[40px] font-label text-sm font-medium tracking-[0.2px] shadow-sm transition-[transform,opacity] duration-150 ease-out active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-outline-gold focus-visible:ring-offset-2 focus-visible:ring-offset-hero-dark whitespace-nowrap"
           >
             Book a free demo
           </a>
@@ -129,7 +123,7 @@ export function Navbar({ brand, navLinks }: NavbarProps) {
         hidden={!menuOpen}
         className={`${
           menuOpen ? "flex" : "hidden"
-        } relative z-10 md:hidden border-t border-outline-gold/15 bg-hero-dark px-5 py-4 flex-col gap-1`}
+        } relative z-10 md:hidden border-t border-outline-gold/15 bg-hero-dark px-5 py-4 flex-col gap-1 shadow-xl`}
       >
         {navLinks.map((link) => (
           <a
