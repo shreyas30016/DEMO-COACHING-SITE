@@ -227,17 +227,16 @@ export const SITE_CONTENT: SiteContent = {
     ],
   },
   faculty: {
-    // TODO: Replace placeholder faculty name, credentials, and bio with verified mentor profile.
-    name: "Prof. Siddharth Kamat",
-    // TODO: Replace placeholder role with verified credentials and teaching experience.
-    role: "Lead Quant & Strategy Mentor • Panaji & Porvorim\u00A0Centers",
-    // TODO: Replace placeholder mobile role text with verified mentor bio.
-    mobileRole: "Lead Quant & Strategy Mentor • Panaji &\u00A0Porvorim",
+    name: "Sushil Tripathi",
+    // TODO: Add verified credentials, exam history, and years of experience when ready.
+    role: "Lead Mentor & Career Counsellor • Panaji & Porvorim\u00A0Centers",
+    // TODO: Add verified mobile credentials when ready.
+    mobileRole: "Lead Mentor & Career Counsellor • Panaji &\u00A0Porvorim",
     headlineStart: "Taught by someone who has been",
     headlineEmphasis: "there.",
-    bio: "No rotating visiting lecturers or pre-recorded video halls. You learn directly from mentors who have cleared the exams themselves, understand regional cut-off nuances, and sit beside you through every mock\u00A0review.",
+    bio: "No rotating visiting lecturers or pre-recorded video halls. You learn directly from mentors who have cleared the exams themselves, understand regional cut-off nuances, and guide students through one-on-one career counselling and every mock\u00A0review.",
     imageSrc: "/images/faculty-mentor.jpg",
-    imageAlt: "Faculty mentor in maroon blazer inside an Apna Formula classroom",
+    imageAlt: "Sushil Tripathi in a maroon blazer inside an Apna Formula classroom",
   },
   resultsSection: {
     eyebrow: "RESULTS WALL",
