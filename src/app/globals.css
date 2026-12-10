@@ -1,26 +1,333 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-deep-maroon: #6B1F3A;
+  --color-on-deep-maroon: #F6EBDD;
+  --color-warm-cream: #F6EBDD;
+  --color-on-warm-cream: #201B13;
+  --color-gold: #D9A441;
+  --color-on-gold: #271900;
+  --color-hero-dark: #1A0810;
+  --color-on-hero-dark: #F6EBDD;
+  --color-surface-cream-low: #FAEFE1;
+  --color-on-surface-cream-low: #201B13;
+  --color-surface-cream-container: #ECE1D3;
+  --color-on-surface-cream-container: #201B13;
+  --color-surface-maroon-deep: #3F001A;
+  --color-on-surface-maroon-deep: #F6EBDD;
+  --color-surface-maroon-container: #5D132F;
+  --color-on-surface-maroon-container: #F6EBDD;
+  --color-muted-ink: #4C463C;
+  --color-muted-cream: #E6D9CA;
+  --color-outline-warm: #988F83;
+  --color-outline-gold: #B98827;
+
+  --font-display: var(--font-playfair), Georgia, serif;
+  --font-headline: var(--font-playfair), Georgia, serif;
+  --font-title: var(--font-inter), system-ui, sans-serif;
+  --font-body: var(--font-inter), system-ui, sans-serif;
+  --font-label: var(--font-inter), system-ui, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+:root {
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+    -webkit-tap-highlight-color: transparent;
+    -webkit-text-size-adjust: 100%;
+    overscroll-behavior: none;
+    background-color: var(--color-hero-dark);
+    color: var(--color-on-warm-cream);
+  }
+
+  body {
+    background-color: var(--color-warm-cream);
+    color: var(--color-on-warm-cream);
+    font-family: var(--font-inter), system-ui, sans-serif;
+    overflow-x: clip;
+  }
+
+  input,
+  textarea,
+  select {
+    font-size: 16px;
+  }
+
+  button,
+  a,
+  select,
+  [role="button"] {
+    touch-action: manipulation;
+  }
+
+  button,
+  [role="button"] {
+    user-select: none;
+    -webkit-user-select: none;
+  }
+
+  ::selection {
+    background-color: var(--color-gold);
+    color: var(--color-on-gold);
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+.hero-word {
+  padding-inline: 0.04em;
+  margin-inline: -0.04em;
+}
+
+.hero-headline-init > div,
+.hero-headline-init span > div,
+.reveal-headline > div,
+.reveal-headline span > div {
+  padding-bottom: 0.12em;
+  margin-bottom: -0.12em;
+}
+
+/* Pre-paint hidden start states when user allows motion (prevents FOUC before GSAP mounts) */
+@media (prefers-reduced-motion: no-preference) {
+  .navbar-init {
+    opacity: 0;
+    transform: translate3d(0, -12px, 0);
+  }
+  .hero-headline-init {
+    opacity: 0;
+  }
+  .hero-sub-init {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0);
+  }
+  .hero-bg-scale-init {
+    transform: scale(1.1);
+  }
+  .hero-badge-spin {
+    animation: badgeSpin 30s linear infinite;
+  }
+  .hero-dust-dot {
+    animation-name: dustDrift;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+  }
+}
+
+@keyframes badgeSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes dustDrift {
+  0% {
+    transform: translate3d(0, 24px, 0);
+    opacity: 0;
+  }
+  18% {
+    opacity: var(--dust-opacity, 0.3);
+  }
+  82% {
+    opacity: var(--dust-opacity, 0.3);
+  }
+  100% {
+    transform: translate3d(var(--dust-drift-x, 14px), -140px, 0);
+    opacity: 0;
+  }
+}
+
+/* Marquee animation: GPU-composited translate3d, paused on desktop hover, toggle, or reduced motion */
+@keyframes marqueeScroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marqueeScroll 32s linear infinite;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .marquee-strip:hover .marquee-track {
+    animation-play-state: paused;
+  }
+}
+
+.marquee-strip[data-paused="true"] .marquee-track {
+  animation-play-state: paused;
+}
+
+/* Results card subtle border shimmer (desktop hover only) */
+.result-card {
+  position: relative;
+  overflow: hidden;
+}
+
+/* Callback checkmark stroke animation */
+@keyframes checkDraw {
+  from {
+    stroke-dashoffset: 32;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.callback-check-path {
+  stroke-dasharray: 32;
+  stroke-dashoffset: 32;
+  animation: checkDraw 0.45s cubic-bezier(0.23, 1, 0.32, 1) 0.15s forwards;
+}
+
+@keyframes fadeInPanel {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.callback-success-panel {
+  animation: fadeInPanel 0.35s cubic-bezier(0.23, 1, 0.32, 1) forwards;
+}
+
+/* Gate hover lift/color/arrow/shimmer strictly to fine-pointer hover-capable devices */
+@media (hover: hover) and (pointer: fine) {
+  .course-card {
+    transition: transform 0.32s cubic-bezier(0.23, 1, 0.32, 1),
+      box-shadow 0.32s cubic-bezier(0.23, 1, 0.32, 1),
+      border-color 0.32s ease;
+  }
+  .course-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 30px 56px -14px rgba(26, 8, 16, 0.2);
+    border-color: rgba(185, 136, 39, 0.55);
+  }
+  .course-card:hover .interactive-arrow {
+    transform: translateX(6px);
+  }
+  .course-card:hover .course-number {
+    color: var(--color-gold);
+  }
+
+  .result-card {
+    transition: border-color 0.32s ease;
+  }
+  .result-card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(
+      115deg,
+      transparent 20%,
+      rgba(217, 164, 65, 0.72) 50%,
+      transparent 80%
+    );
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    opacity: 0;
+    transform: translate3d(-35%, 0, 0);
+    transition: transform 0.55s cubic-bezier(0.23, 1, 0.32, 1), opacity 0.35s ease;
+    pointer-events: none;
+  }
+  .result-card:hover {
+    border-color: rgba(217, 164, 65, 0.55);
+  }
+  .result-card:hover::after {
+    opacity: 1;
+    transform: translate3d(35%, 0, 0);
+  }
+
+  .directions-link:hover .directions-arrow {
+    transform: translateX(5px);
+  }
+
+  .btn-gold:hover {
+    opacity: 0.94;
+    transform: translateY(-1px);
+  }
+  .btn-outline-gold:hover {
+    background-color: var(--color-surface-maroon-container);
+  }
+  .btn-outline-maroon:hover {
+    background-color: var(--color-surface-cream-container);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .navbar-init,
+  .hero-headline-init,
+  .hero-sub-init {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .hero-bg-scale-init {
+    transform: none !important;
+  }
+  .hero-badge-spin,
+  .hero-dust-dot {
+    animation: none !important;
+  }
+  .callback-check-path {
+    stroke-dashoffset: 0 !important;
+    animation: none !important;
+  }
+  .callback-success-panel {
+    animation: none !important;
+  }
+  .marquee-track {
+    animation: none;
+    width: 100%;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .marquee-dup {
+    display: none;
+  }
+  .course-card,
+  .interactive-arrow,
+  .course-number,
+  .result-card,
+  .result-card::after,
+  .directions-arrow,
+  .btn-gold,
+  .btn-outline-gold,
+  .btn-outline-maroon {
+    transition: none !important;
+  }
+}
+
+/* Subtle custom scrollbar matching maroon & gold */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-hero-dark);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-surface-maroon-container);
+  border-radius: 9999px;
+  border: 2px solid var(--color-hero-dark);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-outline-gold);
 }
