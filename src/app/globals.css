@@ -89,18 +89,16 @@
   margin-bottom: -0.12em;
 }
 
-/* Pre-paint hidden start states when user allows motion (prevents FOUC before GSAP mounts) */
+/* Pre-paint hidden start states when user allows motion (opacity-only so clearProps: "transform" never snaps back) */
 @media (prefers-reduced-motion: no-preference) {
   .navbar-init {
     opacity: 0;
-    transform: translate3d(0, -12px, 0);
   }
   .hero-headline-init {
     opacity: 0;
   }
   .hero-sub-init {
     opacity: 0;
-    transform: translate3d(0, 18px, 0);
   }
   .hero-bg-scale-init {
     transform: scale(1.1);

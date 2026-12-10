@@ -46,8 +46,8 @@ export function Navbar({ brand, navLinks }: NavbarProps) {
     <header
       className={`navbar-init fixed top-0 inset-x-0 z-40 pt-[env(safe-area-inset-top,0px)] border-b transition-[height,background-color,border-color,box-shadow] duration-300 ease-[cubic-bezier(0.23,1,0.32,1)] ${
         scrolled
-          ? "h-14 md:h-[62px] bg-deep-maroon/92 backdrop-blur-lg border-outline-gold/30 shadow-lg"
-          : "h-16 md:h-[72px] bg-hero-dark/95 backdrop-blur-md border-outline-gold/15"
+          ? "h-15 md:h-[66px] bg-deep-maroon/92 backdrop-blur-lg border-outline-gold/30 shadow-lg"
+          : "h-16 md:h-[76px] bg-hero-dark/95 backdrop-blur-md border-outline-gold/15"
       }`}
     >
       <a
@@ -95,7 +95,7 @@ export function Navbar({ brand, navLinks }: NavbarProps) {
         <div className="hidden md:flex items-center shrink-0">
           <a
             href="#contact"
-            className="btn-gold inline-flex items-center justify-center rounded-full bg-gold text-on-gold px-5 lg:px-6 min-h-[40px] font-label text-sm font-medium tracking-[0.2px] shadow-sm transition-[transform,opacity] duration-150 ease-out active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-outline-gold focus-visible:ring-offset-2 focus-visible:ring-offset-hero-dark whitespace-nowrap"
+            className="btn-gold inline-flex items-center justify-center rounded-full bg-gold text-on-gold px-5 lg:px-6 min-h-[38px] py-2 font-label text-sm font-medium tracking-[0.2px] shadow-sm transition-[transform,opacity] duration-150 ease-out active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-outline-gold focus-visible:ring-offset-2 focus-visible:ring-offset-hero-dark whitespace-nowrap"
           >
             Book a free demo
           </a>

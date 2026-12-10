@@ -91,13 +91,17 @@ export function ApnaFormulaPage({ content }: ApnaFormulaPageProps) {
         const splits: SplitText[] = [];
 
         // 1. NAVBAR FADE DOWN (0.6s once on mount)
-        gsap.to(".navbar-init", {
-          y: 0,
-          opacity: 1,
-          duration: 0.6,
-          ease: "power3.out",
-          clearProps: "transform",
-        });
+        gsap.fromTo(
+          ".navbar-init",
+          { y: -12, opacity: 0 },
+          {
+            y: 0,
+            opacity: 1,
+            duration: 0.6,
+            ease: "power3.out",
+            clearProps: "transform",
+          }
+        );
 
         // 2. HERO ENTRANCE
         const heroTl = gsap.timeline({
@@ -160,8 +164,9 @@ export function ApnaFormulaPage({ content }: ApnaFormulaPageProps) {
           0.26
         );
 
-        heroTl.to(
+        heroTl.fromTo(
           ".hero-sub-init",
+          { y: 18, opacity: 0 },
           {
             y: 0,
             opacity: 1,
