@@ -67,6 +67,7 @@ export interface SiteContent {
     primaryCta: string;
     secondaryCta: string;
     imageSrc: string;
+    mobileImageSrc: string;
     imageAlt: string;
   };
   marqueeExams: string[];
@@ -88,6 +89,7 @@ export interface SiteContent {
     // TODO: Replace disclaimer and placeholder mock progression once a verified student case study is approved.
     footnote: string;
     imageSrc: string;
+    mobileImageSrc: string;
     imageAlt: string;
     milestones: JourneyMilestone[];
   };
@@ -148,6 +150,7 @@ export const SITE_CONTENT: SiteContent = {
     primaryCta: "Explore courses",
     secondaryCta: "Call 88064 85644",
     imageSrc: "/images/hero-goa.jpg",
+    mobileImageSrc: "/images/hero-goa-mobile.jpg",
     imageAlt:
       "Illustration of students climbing a staircase of books from coastal Goan red-tiled homes toward a glowing campus",
   },
@@ -218,6 +221,7 @@ export const SITE_CONTENT: SiteContent = {
     // TODO: Update footnote once real verified student details are added.
     footnote: "Representative score progression — student details on\u00A0request.",
     imageSrc: "/images/journey-books.jpg",
+    mobileImageSrc: "/images/journey-books-mobile.jpg",
     imageAlt: "Student walking up a staircase of books toward warm golden light",
     milestones: [
       // TODO: Replace placeholder milestone scores with verified mock-to-final progression.

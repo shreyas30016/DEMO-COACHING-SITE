@@ -4,7 +4,7 @@ import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { SplitText } from "gsap/SplitText";
-import Image from "next/image";
+import Image, { getImageProps } from "next/image";
 import { useRef, useState, type CSSProperties } from "react";
 import type { SiteContent } from "@/data/content";
 import { CallbackForm } from "./CallbackForm";
@@ -65,6 +65,19 @@ export function ApnaFormulaPage({ content }: ApnaFormulaPageProps) {
   const [preselectedFromCard, setPreselectedFromCard] = useState(false);
   const [marqueePaused, setMarqueePaused] = useState(false);
   const [stickyBarVisible, setStickyBarVisible] = useState(false);
+
+  const heroCommonImg = {
+    alt: content.hero.imageAlt,
+    fill: true,
+    priority: true,
+    sizes: "100vw",
+  };
+  const {
+    props: { srcSet: heroDesktopSrcSet, ...heroDesktopRest },
+  } = getImageProps({ ...heroCommonImg, src: content.hero.imageSrc });
+  const {
+    props: { srcSet: heroMobileSrcSet },
+  } = getImageProps({ ...heroCommonImg, src: content.hero.mobileImageSrc });
 
   useGSAP(
     () => {
@@ -711,14 +724,15 @@ export function ApnaFormulaPage({ content }: ApnaFormulaPageProps) {
         >
           <div className="hero-bg-parallax absolute -inset-y-12 inset-x-0 pointer-events-none">
             <div className="hero-bg-scale-init relative w-full h-full">
-              <Image
-                src={content.hero.imageSrc}
-                alt={content.hero.imageAlt}
-                fill
-                priority
-                sizes="100vw"
-                className="object-cover object-center"
-              />
+              <picture className="pointer-events-none">
+                <source media="(min-width: 768px)" srcSet={heroDesktopSrcSet} />
+                <source media="(max-width: 767px)" srcSet={heroMobileSrcSet} />
+                <img
+                  {...heroDesktopRest}
+                  alt={content.hero.imageAlt}
+                  className="object-cover object-center"
+                />
+              </picture>
             </div>
           </div>
 

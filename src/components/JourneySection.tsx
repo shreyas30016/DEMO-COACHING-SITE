@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { getImageProps } from "next/image";
 import type { SiteContent } from "@/data/content";
 import { ArrowRightIcon } from "./Icons";
 
@@ -42,19 +42,33 @@ export function JourneySection({ journey }: JourneySectionProps) {
   )}, 445 ${Math.round((y2 + y3) / 2 - 12)}, 504 ${y3}`;
   const areaD = `${curveD} L 504 336 L 114 336 Z`;
 
+  const commonImg = {
+    alt: journey.imageAlt,
+    fill: true,
+    loading: "lazy" as const,
+    sizes: "100vw",
+  };
+  const {
+    props: { srcSet: desktopSrcSet, ...desktopRest },
+  } = getImageProps({ ...commonImg, src: journey.imageSrc });
+  const {
+    props: { srcSet: mobileSrcSet },
+  } = getImageProps({ ...commonImg, src: journey.mobileImageSrc });
+
   return (
     <section
       id="journey"
       className="journey-section scroll-mt-20 md:scroll-mt-24 relative bg-hero-dark text-on-hero-dark py-16 lg:py-24 overflow-hidden"
     >
-      <Image
-        src={journey.imageSrc}
-        alt={journey.imageAlt}
-        fill
-        loading="lazy"
-        sizes="100vw"
-        className="object-cover object-right opacity-30 md:opacity-90 pointer-events-none"
-      />
+      <picture className="pointer-events-none">
+        <source media="(min-width: 768px)" srcSet={desktopSrcSet} />
+        <source media="(max-width: 767px)" srcSet={mobileSrcSet} />
+        <img
+          {...desktopRest}
+          alt={journey.imageAlt}
+          className="object-cover object-center md:object-right opacity-45 md:opacity-90 pointer-events-none"
+        />
+      </picture>
       <div
         aria-hidden="true"
         className="absolute inset-0 md:hidden"
