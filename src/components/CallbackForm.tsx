@@ -10,6 +10,7 @@ interface CallbackFormProps {
   successMessage: string;
   selectedCourse: string;
   onCourseChange: (value: string) => void;
+  phoneDisplay?: string;
   phoneHref: string;
   whatsappHref: string;
   preselectedFromCourseCard?: boolean;
@@ -27,6 +28,7 @@ export function CallbackForm({
   successMessage,
   selectedCourse,
   onCourseChange,
+  phoneDisplay = "87885 72235",
   phoneHref,
   whatsappHref,
   preselectedFromCourseCard = false,
@@ -155,7 +157,7 @@ export function CallbackForm({
               href={phoneHref}
               className="underline text-warm-cream hover:text-gold min-h-[44px] inline-flex items-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold rounded px-1"
             >
-              Call 88064 85644
+              Call {phoneDisplay}
             </a>
             <a
               href={whatsappHref}
@@ -259,7 +261,7 @@ export function CallbackForm({
                     if (errors.phone)
                       setErrors((prev) => ({ ...prev, phone: undefined }));
                   }}
-                  placeholder="88064 85644"
+                  placeholder={phoneDisplay}
                   className={`w-full h-[52px] rounded-2xl bg-surface-maroon-deep text-on-surface-maroon-deep placeholder:text-muted-cream/80 border pl-12 pr-4 font-body text-base tabular-nums transition-[border-color,box-shadow] duration-[250ms] ease-out focus:outline-none ${
                     errors.phone
                       ? "border-warm-cream focus:border-warm-cream focus:shadow-[0_0_0_3px_rgba(246,235,221,0.28)]"

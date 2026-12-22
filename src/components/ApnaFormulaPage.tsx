@@ -1162,6 +1162,7 @@ export function ApnaFormulaPage({ content }: ApnaFormulaPageProps) {
                   setSelectedCourse(val);
                   if (!val) setPreselectedFromCard(false);
                 }}
+                phoneDisplay={content.brand.phoneDisplay}
                 phoneHref={content.brand.phoneHref}
                 whatsappHref={content.brand.whatsappHref}
                 preselectedFromCourseCard={preselectedFromCard}
