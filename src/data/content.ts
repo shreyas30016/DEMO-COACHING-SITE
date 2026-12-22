@@ -119,17 +119,17 @@ export interface SiteContent {
 
 export const SITE_CONTENT: SiteContent = {
   brand: {
-    name: "Apna Formula",
-    emblemSrc: "/images/emblem.png",
-    emblemAlt: "Apna Formula circular maroon and gold emblem",
+    name: "Apna College",
+    emblemSrc: "/images/apna-college-emblem.png",
+    emblemAlt: "Apna College circular maroon and gold emblem",
     phoneDisplay: "+91 878 857 2235",
     phoneHref: "tel:+918788572235",
     whatsappHref:
       "https://wa.me/918788572235?text=Hello%20EditoLabs%2C%20we%20saw%20your%20website%20demo%20and%20we%20are%20interested%20in%20working%20with%20you.",
-    instagramHandle: "@apnaformula_coachingclasses",
-    instagramHref: "https://instagram.com/apnaformula_coachingclasses",
-    websiteDisplay: "apnaformula.com",
-    websiteHref: "https://apnaformula.com",
+    instagramHandle: "@apnacollege_coachingclasses",
+    instagramHref: "https://instagram.com/apnacollege_coachingclasses",
+    websiteDisplay: "apnacollege.com",
+    websiteHref: "https://apnacollege.com",
     footerAddresses:
       "114, Kamat Tower, near KTC Bus Stand, Patto, Panaji & Sansha Legoi Complex, Highway, above Noberts Fitness Center, next to PMC Bank, Jupiter Colony, Porvorim,\u00A0Goa.",
   },
@@ -231,7 +231,8 @@ export const SITE_CONTENT: SiteContent = {
     ],
   },
   faculty: {
-    name: "Sushil Tripathi",
+    // TODO: Replace placeholder mentor name and credentials with verified faculty profile.
+    name: "Raghav Kulkarni",
     // TODO: Add verified credentials, exam history, and years of experience when ready.
     role: "Lead Mentor & Career Counsellor • Panaji & Porvorim\u00A0Centers",
     // TODO: Add verified mobile credentials when ready.
@@ -239,8 +240,8 @@ export const SITE_CONTENT: SiteContent = {
     headlineStart: "Taught by someone who has been",
     headlineEmphasis: "there.",
     bio: "No rotating visiting lecturers or pre-recorded video halls. You learn directly from mentors who have cleared the exams themselves, understand regional cut-off nuances, and guide students through one-on-one career counselling and every mock\u00A0review.",
-    imageSrc: "/images/faculty-mentor.jpg",
-    imageAlt: "Sushil Tripathi in a maroon blazer inside an Apna Formula classroom",
+    imageSrc: "/images/faculty-raghav.jpg",
+    imageAlt: "Raghav Kulkarni in a maroon blazer inside an Apna College classroom",
   },
   resultsSection: {
     eyebrow: "RESULTS WALL",

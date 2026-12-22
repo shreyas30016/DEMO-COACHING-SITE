@@ -1096,7 +1096,7 @@ export function ApnaFormulaPage({ content }: ApnaFormulaPageProps) {
                       href={loc.mapsUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      aria-label={`Get directions to Apna Formula ${loc.name}`}
+                      aria-label={`Get directions to ${content.brand.name} ${loc.name}`}
                       className="directions-link btn-outline-maroon w-full md:w-auto min-h-[48px] md:min-h-[44px] inline-flex items-center justify-center md:justify-start gap-2 rounded-full md:rounded-lg border border-deep-maroon/30 md:border-transparent px-5 md:px-3 md:-mx-3 font-label text-sm font-semibold text-deep-maroon hover:opacity-85 transition-[opacity,background-color] duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-deep-maroon focus-visible:ring-offset-2 focus-visible:ring-offset-warm-cream"
                     >
                       <span>Get directions</span>

@@ -26,14 +26,14 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  title: "Apna Formula — Competitive Exam Coaching in Panaji & Porvorim, Goa",
+  title: "Apna College — Competitive Exam Coaching in Panaji & Porvorim, Goa",
   description:
     "Focused in-person coaching in Panaji and Porvorim, Goa for IPMAT, CAT, IIM Bangalore UG, banking exams (IBPS), Goa government jobs (GSSC), and Class 7–12.",
   icons: {
-    icon: "/images/emblem.png",
+    icon: "/images/apna-college-emblem.png",
   },
   openGraph: {
-    title: "Apna Formula — Competitive Exam Coaching in Goa",
+    title: "Apna College — Competitive Exam Coaching in Goa",
     description:
       "Concept-first teaching and small focused batches at our Patto, Panaji and Porvorim centers.",
     type: "website",
