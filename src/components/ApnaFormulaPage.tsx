@@ -11,8 +11,8 @@ import { CallbackForm } from "./CallbackForm";
 import {
   ArrowOutwardIcon,
   ArrowRightIcon,
-  ChatIcon,
   PhoneIcon,
+  WhatsAppIcon,
 } from "./Icons";
 import { JourneySection } from "./JourneySection";
 import { Navbar } from "./Navbar";
@@ -1146,7 +1146,7 @@ export function ApnaFormulaPage({ content }: ApnaFormulaPageProps) {
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 font-label text-sm font-medium text-warm-cream hover:text-gold hover:underline min-h-[44px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold rounded"
                 >
-                  <ChatIcon className="h-4 w-4 shrink-0 text-gold" />
+                  <WhatsAppIcon className="h-4 w-4 shrink-0 text-gold" />
                   <span>Message on WhatsApp</span>
                 </a>
               </div>
@@ -1260,11 +1260,31 @@ export function ApnaFormulaPage({ content }: ApnaFormulaPageProps) {
             rel="noopener noreferrer"
             className="min-h-[48px] inline-flex items-center justify-center gap-2 rounded-full bg-warm-cream text-on-warm-cream font-label text-sm font-semibold shadow-sm active:scale-[0.97] transition-transform duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-outline-gold focus-visible:ring-offset-2 focus-visible:ring-offset-hero-dark"
           >
-            <ChatIcon className="h-4 w-4 shrink-0" />
+            <WhatsAppIcon className="h-4 w-4 shrink-0" />
             <span>WhatsApp</span>
           </a>
         </div>
       </div>
+
+      {/* 12. Floating WhatsApp Dot (Site-Wide Direct Redirect) */}
+      <a
+        href={content.brand.whatsappHref}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label={`Chat on WhatsApp (${content.brand.phoneDisplay})`}
+        title={`WhatsApp ${content.brand.phoneDisplay}`}
+        className={`fixed right-4 bottom-5 md:right-6 md:bottom-6 z-40 h-14 w-14 rounded-full bg-[#19060E]/95 text-[#25D366] border border-outline-gold/55 shadow-[0_14px_34px_-8px_rgba(0,0,0,0.6),0_0_20px_-6px_rgba(37,211,102,0.45)] backdrop-blur-md inline-flex items-center justify-center transition-[transform,border-color,box-shadow,opacity] duration-300 ease-out hover:scale-105 hover:border-[#25D366]/80 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#25D366] focus-visible:ring-offset-2 focus-visible:ring-offset-hero-dark mb-[env(safe-area-inset-bottom,0px)] group-has-[input:focus,select:focus]/page:opacity-0 group-has-[input:focus,select:focus]/page:pointer-events-none md:group-has-[input:focus,select:focus]/page:opacity-100 md:group-has-[input:focus,select:focus]/page:pointer-events-auto ${
+          stickyBarVisible
+            ? "translate-y-4 opacity-0 pointer-events-none md:translate-y-0 md:opacity-100 md:pointer-events-auto"
+            : "translate-y-0 opacity-100 pointer-events-auto"
+        }`}
+      >
+        <WhatsAppIcon className="h-6 w-6" />
+        <span
+          aria-hidden="true"
+          className="absolute top-0.5 right-0.5 h-3 w-3 rounded-full bg-[#25D366] ring-2 ring-[#19060E]"
+        />
+      </a>
     </div>
   );
 }

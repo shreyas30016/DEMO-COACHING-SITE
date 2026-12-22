@@ -28,7 +28,7 @@ export function CallbackForm({
   successMessage,
   selectedCourse,
   onCourseChange,
-  phoneDisplay = "87885 72235",
+  phoneDisplay = "+91 878 857 2235",
   phoneHref,
   whatsappHref,
   preselectedFromCourseCard = false,

@@ -122,7 +122,7 @@ export const SITE_CONTENT: SiteContent = {
     name: "Apna Formula",
     emblemSrc: "/images/emblem.png",
     emblemAlt: "Apna Formula circular maroon and gold emblem",
-    phoneDisplay: "87885 72235",
+    phoneDisplay: "+91 878 857 2235",
     phoneHref: "tel:+918788572235",
     whatsappHref:
       "https://wa.me/918788572235?text=Hello%20EditoLabs%2C%20we%20saw%20your%20website%20demo%20and%20we%20are%20interested%20in%20working%20with%20you.",
@@ -148,7 +148,7 @@ export const SITE_CONTENT: SiteContent = {
     subtitle:
       "Focused classroom coaching in Goa for IIMs, banking, government exams and Class\u00A07–12.",
     primaryCta: "Explore courses",
-    secondaryCta: "Call 87885 72235",
+    secondaryCta: "Call +91 878 857 2235",
     imageSrc: "/images/hero-goa.jpg",
     mobileImageSrc: "/images/hero-goa-mobile.jpg",
     imageAlt:
@@ -337,7 +337,7 @@ export const SITE_CONTENT: SiteContent = {
       "Leave your details for a 15-minute diagnostic conversation with our Panaji counseling\u00A0desk.",
     submitLabel: "Request a callback",
     successMessage:
-      "Demo request noted. Since this preview has no backend yet, please call 87885 72235 or tap WhatsApp to confirm your\u00A0slot.",
+      "Demo request noted. Since this preview has no backend yet, please call +91 878 857 2235 or tap WhatsApp to confirm your\u00A0slot.",
   },
 };
 
